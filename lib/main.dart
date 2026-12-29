@@ -1,14 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'core/supabase_client.dart';
 
-Future<void> main() async {
-  await Supabase.initialize(
-    url: 'https://osxxpudmqtgrffvcyjxb.supabase.co',
-    publishableKey: 'sb_publishable_CWTijk8d35fGDJmfzo2ZMQ_9ce-lbnJ',
-  );
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await SupabaseClientInit.init();
   
   runApp(MyApp());
-
 }
 
 class MyApp extends StatelessWidget {
