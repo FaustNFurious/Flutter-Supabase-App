@@ -1,4 +1,5 @@
 import 'package:app/viewmodel/auth_view_model.dart';
+import 'package:app/viewmodel/profile_view_model.dart';
 import 'package:app/views/home_view.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -18,8 +19,11 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => AuthViewModel(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AuthViewModel()),
+        ChangeNotifierProvider(create: (_) => ProfileViewModel()),
+      ],
       child: Consumer<AuthViewModel>(
         builder: (context, value, child) {
           return MaterialApp(
