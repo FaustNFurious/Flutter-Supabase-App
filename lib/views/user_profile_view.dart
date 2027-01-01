@@ -1,6 +1,8 @@
+import 'dart:io';
 import 'package:app/models/user_profile.dart';
 import 'package:app/viewmodel/profile_view_model.dart';
 import 'package:app/views/widgets/bottom_nav_bar.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -15,6 +17,7 @@ class _UserProfileViewState extends State<UserProfileView> {
   final _formKey = GlobalKey<FormState>();
   final _usernameController = TextEditingController();
   DateTime? _selectedDate;
+  File? _selectedFile;
 
   @override
   void dispose() {
@@ -35,6 +38,22 @@ class _UserProfileViewState extends State<UserProfileView> {
       }
     });
   }
+
+  // Metodo per selezionare un'immagine dalla galleria
+  Future<void> _pickImageFromGallery() async {
+    final picker = ImagePicker();
+    final pickedFile = await picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 80,
+    );
+
+    if (pickedFile != null) {
+      setState(() {
+        _selectedFile = File(pickedFile.path);
+      });
+      
+    }
+  }
   
   @override
   Widget build(BuildContext context) {
@@ -54,12 +73,10 @@ class _UserProfileViewState extends State<UserProfileView> {
               children: [
                 Center(
                   child: GestureDetector(
-                    onTap: () {
-                      // Metodo per modificare l'immagine del profilo
-                    },
+                    onTap: _pickImageFromGallery,
                     child: CircleAvatar(
                       radius: 50,
-                      backgroundImage: profile?.avatarUrl != null ? NetworkImage(profile!.avatarUrl!) : null,
+                      backgroundImage: _selectedFile != null ? FileImage(_selectedFile!) : profile?.avatarUrl != null ? NetworkImage(profile!.avatarUrl!) : null,
                       child: profile?.avatarUrl == null ? const Icon(Icons.person, size: 50) : null,
                     ),
                   ),
