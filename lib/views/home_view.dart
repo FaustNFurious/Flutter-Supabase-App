@@ -1,5 +1,6 @@
 import 'package:app/viewmodel/auth_view_model.dart';
 import 'package:app/views/auth/login_view.dart';
+import 'package:app/views/widgets/bottom_nav_bar.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -27,6 +28,9 @@ class HomeView extends StatelessWidget {
       ),
       body: Center(
         child: Text('Home View'),
+      ),
+      bottomNavigationBar: BottomNavBar(
+        currentIndex: 0,
       ),
     );
   }
